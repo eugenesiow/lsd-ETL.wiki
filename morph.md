@@ -15,3 +15,10 @@
   * `logPath` is the output directory of the morph engines logged output
 7. Start the H2 server.
 8. In the outputPath run `./run_srbench.sh`
+
+### Processing SRBench morph logs
+
+1. `java -cp ETL-0.1.0.jar ProcessMorphLog folderPath outputPath`
+  * `folderPath` is the directory with the morph output logs
+  * `outputPath` is the output directory for the processed results of each query as a `q$i.csv` file where $i is a number from 1 to 10
+2. Output format of the processed logs is `stationName,translationTime,executionTime,totalTime`.
