@@ -14,3 +14,5 @@
   * `queryName` is the name of the query e.g. `q1` will then read a `$queryPath/q1.sparql` query
   * `runs` is the number of runs.
   * `jdbcConnection` is the remote or local jdbc connection string e.g. `jdbc:jena:remote:query=http://192.168.0.103:8080/`
+
+If you've created the TDB databases and need a simple server to serve them on-demand from a folder, try the [tdb-jetty]() server we've built for this.
