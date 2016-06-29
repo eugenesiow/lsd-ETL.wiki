@@ -8,7 +8,7 @@ Based on the [guide](https://www.monetdb.org/wiki/MonetDB:Building_from_sources)
 2. Change the MonetDB_rel and MonetDB_ver variables to the latest which you can find here: `http://dev.monetdb.org/downloads/sources/Latest/`
 
 	```
-	export MonetDB_rel=June2016
+	export MonetDB_rel=Jun2016
 	export MonetDB_ver=11.23.3
 	export MonetDB_base_dir=$HOME/MonetDB-$MonetDB_rel
 	export MonetDB_source_dir=$MonetDB_base_dir/MonetDB-$MonetDB_ver
