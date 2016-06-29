@@ -38,3 +38,53 @@ Based on the [guide](http://raspberrypg.org/2015/06/step-5-update-installing-pos
 9. `sudo apt-get update`
 10. `sudo apt-get install postgresql-9.4`
 11. Check if its installed successfully `psql --version`
+
+### Setting up cstore_fdw (column store) for PG
+
+[cstore_fdw](https://github.com/citusdata/cstore_fdw.git) is a column store for PG using the foreign data wrapper.
+
+1. `git clone https://github.com/citusdata/cstore_fdw.git`
+2. `sudo apt-get install protobuf-c-compiler`
+3. `sudo apt-get install libprotobuf-c0-dev`
+4. Add the postgres bin directory to the path (replace `/usr/lib/postgresql/9.5/bin/` if you have postgres installed in a different directory) and then make and install cstore_fdw
+
+    ```
+    PATH=/usr/lib/postgresql/9.5/bin/:$PATH make
+    sudo PATH=/usr/lib/postgresql/9.5/bin/:$PATH make install
+```
+5. Edit your postgresql.conf file, usually at `/etc/postgresql/9.5/main/postgresql.conf`, adding this line
+
+    ```
+    shared_preload_libraries = 'cstore_fdw'    # (change requires restart)
+    ```
+6. Restart postgres
+7. You can now create foreign cstore_fdw tables in PG.
+
+    ```
+    -- load extension first time after install
+    CREATE EXTENSION cstore_fdw;
+
+
+    -- create server object
+    CREATE SERVER cstore_server FOREIGN DATA WRAPPER cstore_fdw;
+
+
+    -- create foreign table
+    CREATE FOREIGN TABLE customer_reviews
+    (
+        customer_id TEXT,
+        review_date DATE,
+        review_rating INTEGER,
+        review_votes INTEGER,
+        review_helpful_votes INTEGER,
+        product_id CHAR(10),
+        product_title TEXT,
+        product_sales_rank BIGINT,
+        product_group TEXT,
+        product_category TEXT,
+        product_subcategory TEXT,
+        similar_product_ids CHAR(10)[]
+    )
+    SERVER cstore_server
+    OPTIONS(compression 'pglz');
+    ```
