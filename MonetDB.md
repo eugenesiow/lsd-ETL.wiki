@@ -13,7 +13,7 @@ Based on the [guide](https://www.monetdb.org/wiki/MonetDB:Building_from_sources)
 	export MonetDB_base_dir=$HOME/MonetDB-$MonetDB_rel
 	export MonetDB_source_dir=$MonetDB_base_dir/MonetDB-$MonetDB_ver
 	export MonetDB_build_dir=$MonetDB_base_dir/BUILD
-	export MonetDB_prefix_dir=$MonetDB_base_dir`
+	export MonetDB_prefix_dir=$MonetDB_base_dir
 	```
 3. Create a MonetDB directory, preferably in your home directory where you have permissions: `cd ~/`
 
